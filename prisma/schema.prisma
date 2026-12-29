@@ -9,29 +9,88 @@ datasource db {
 }
 
 model Buyer {
-  id        String       @id @default(cuid())
-  name      String
-  gstin     String?
-  state     String
-  address   String?
-  contact   String?
-  isActive  Boolean      @default(true)
-  terms     BuyerTerms[]
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
+  id         String       @id @default(cuid())
+  name       String
+  gstin      String?
+  state      String
+  address    String?
+  contact    String?
+  isActive   Boolean      @default(true)
+  terms      BuyerTerms[]
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  dispatches Dispatch[]
 }
 
 model BuyerTerms {
-  id                  String   @id @default(cuid())
+  id                  String     @id @default(cuid())
   buyerId             String
-  buyer               Buyer    @relation(fields: [buyerId], references: [id])
-  baseRate            Decimal  @db.Decimal(12, 2)
-  baseGcv             Int      @default(3400)
-  finesAllowedPercent Decimal  @default(5) @db.Decimal(5, 2)
-  paymentPercent      Int      @default(70)
-  balanceDays         Int      @default(15)
-  gstPercent          Decimal  @default(5) @db.Decimal(5, 2)
-  effectiveFrom       DateTime @default(now())
-  isActive            Boolean  @default(true)
-  createdAt           DateTime @default(now())
+  buyer               Buyer      @relation(fields: [buyerId], references: [id])
+  baseRate            Decimal    @db.Decimal(12, 2)
+  baseGcv             Int        @default(3400)
+  finesAllowedPercent Decimal    @default(5) @db.Decimal(5, 2)
+  paymentPercent      Int        @default(70)
+  balanceDays         Int        @default(15)
+  gstPercent          Decimal    @default(5) @db.Decimal(5, 2)
+  effectiveFrom       DateTime   @default(now())
+  isActive            Boolean    @default(true)
+  createdAt           DateTime   @default(now())
+  dispatches          Dispatch[]
+}
+
+enum DispatchStatus {
+  DISPATCHED
+  UNLOADED
+  SETTLED
+}
+
+model Dispatch {
+  id      String         @id @default(cuid())
+  buyerId String
+  buyer   Buyer          @relation(fields: [buyerId], references: [id])
+  termsId String?
+  terms   BuyerTerms?    @relation(fields: [termsId], references: [id])
+  status  DispatchStatus @default(DISPATCHED)
+
+  vehicleNo      String
+  dispatchDate   DateTime
+  dispatchWeight Decimal  @db.Decimal(10, 3)
+  invoiceNo      String?
+
+  baseRate            Decimal @db.Decimal(12, 2)
+  baseGcv             Int
+  finesAllowedPercent Decimal @db.Decimal(5, 2)
+  paymentPercent      Int
+  balanceDays         Int
+  gstPercent          Decimal @db.Decimal(5, 2)
+  isInterState        Boolean @default(false)
+
+  invoiceTaxable Decimal @db.Decimal(14, 2)
+  invoiceGst     Decimal @db.Decimal(14, 2)
+  invoiceTotal   Decimal @db.Decimal(14, 2)
+  dueOnUnloading Decimal @db.Decimal(14, 2)
+
+  unloadingDate      DateTime?
+  unloadingWeight    Decimal?  @db.Decimal(10, 3)
+  actualGcv          Int?
+  actualFinesPercent Decimal?  @db.Decimal(5, 2)
+
+  adjustedRate   Decimal? @db.Decimal(12, 2)
+  finesDeduction Decimal? @db.Decimal(14, 2)
+  finalTaxable   Decimal? @db.Decimal(14, 2)
+  finalGst       Decimal? @db.Decimal(14, 2)
+  cgst           Decimal? @db.Decimal(14, 2)
+  sgst           Decimal? @db.Decimal(14, 2)
+  igst           Decimal? @db.Decimal(14, 2)
+  finalPayable   Decimal? @db.Decimal(14, 2)
+  noteType       String?
+  noteTaxable    Decimal? @db.Decimal(14, 2)
+  noteGst        Decimal? @db.Decimal(14, 2)
+
+  amountReceived Decimal   @default(0) @db.Decimal(14, 2)
+  balanceDue     Decimal?  @db.Decimal(14, 2)
+  balanceDueDate DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
