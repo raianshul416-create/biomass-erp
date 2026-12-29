@@ -1,1 +1,173 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f1e7;
+  color: #21301f;
+}
+
+.topbar {
+  background: linear-gradient(90deg, #173d22, #245c31);
+  color: #fff;
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(23, 61, 34, 0.35);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #f2b234;
+  color: #173d22;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  color: #cfe3c8;
+  font-size: 13px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.topbar nav a {
+  color: #e7f2df;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 16px;
+  border-radius: 999px;
+}
+
+.topbar nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.topbar nav a.active {
+  background: #f2b234;
+  color: #173d22;
+}
+
+main {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  color: #173d22;
+}
+
+h2 {
+  margin: 30px 0 12px;
+  font-size: 20px;
+  color: #245c31;
+}
+
+form {
+  background: #fffdf6;
+  border: 1px solid #e4ddc4;
+  border-top: 5px solid #f2b234;
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+  box-shadow: 0 4px 16px rgba(60, 70, 40, 0.08);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3d5238;
+}
+
+input,
+select {
+  padding: 11px;
+  border: 1px solid #c9d2bd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #f2b234;
+  border-color: #245c31;
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #2e7d32;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #245c31;
+}
+
+button:disabled {
+  background: #a8b8a0;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(60, 70, 40, 0.08);
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ece5cd;
+  font-size: 14px;
+}
+
+th {
+  background: #245c31;
+  color: #fff;
+}
+
+tbody tr:hover {
+  background: #fbf4dc;
+}

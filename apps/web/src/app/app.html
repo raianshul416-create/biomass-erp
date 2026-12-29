@@ -1,7 +1,16 @@
-<nav>
-  <a routerLink="/buyers">Buyers</a>
-  |
-  <a routerLink="/dispatches">Dispatch</a>
-</nav>
-<router-outlet />
-<router-outlet />
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BP</div>
+    <div>
+      <div class="brand-name">Biomass Pellets</div>
+      <div class="brand-sub">Settlement ERP</div>
+    </div>
+  </div>
+  <nav>
+    <a routerLink="/buyers" routerLinkActive="active">Buyers</a>
+    <a routerLink="/dispatches" routerLinkActive="active">Dispatch</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>
